@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="favicon.png">
 <title>Aito — AI, automated. · Austin, TX</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +23,25 @@
   h2{font-size:2.1rem; margin-bottom:18px;}
 
   /* Hero */
-  .hero{background:var(--accent-deep); color:#F3F1EA; padding:88px 0 80px;}
+  .hero{background:
+    radial-gradient(560px 380px at 88% 8%, rgba(232,239,231,.16), rgba(232,239,231,0) 62%),
+    radial-gradient(700px 500px at -10% 110%, rgba(46,87,72,.55), rgba(46,87,72,0) 60%),
+    var(--accent-deep); color:#F3F1EA; padding:88px 0 80px; overflow:hidden;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center;}
+  .hero-visual{position:relative; max-width:400px; justify-self:end; width:100%;}
+  .chatcard{background:#FFFDF8; color:var(--ink); border-radius:20px; padding:20px 20px 16px; box-shadow:0 24px 50px rgba(0,0,0,.35); transform:rotate(1.5deg);}
+  .chatcard .cc-head{display:flex; align-items:center; gap:8px; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:14px;}
+  .chatcard .cc-head .dot{width:8px; height:8px; border-radius:50%; background:var(--accent);}
+  .msg{max-width:88%; padding:10px 14px; border-radius:16px; font-size:.98rem; line-height:1.45; margin-bottom:10px;}
+  .msg.them{background:var(--tint); border-bottom-left-radius:6px;}
+  .msg.us{background:var(--accent); color:#fff; margin-left:auto; border-bottom-right-radius:6px;}
+  .chatcard .cc-foot{font-size:.8rem; color:var(--muted); text-align:center; margin-top:4px;}
+  .hero-mascot{position:absolute; width:128px; right:-16px; bottom:-38px; filter:drop-shadow(0 14px 22px rgba(0,0,0,.35));}
+  @media (max-width:760px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{justify-self:start; margin-top:10px;}
+    .hero-mascot{width:104px; right:-6px; bottom:-30px;}
+  }
   .hero .eyebrow{color:#B9CDBD;}
   .hero h1{font-size:3rem; max-width:640px;}
   .hero p{margin-top:18px; font-size:1.15rem; color:#DCE5DC; max-width:540px;}
@@ -34,7 +53,9 @@
 
   /* Services */
   .cards{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(230px,100%),1fr)); gap:18px; margin-top:8px;}
-  .card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:26px 24px;}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:26px 24px; box-shadow:0 10px 26px rgba(23,62,51,.07);}
+  .card .icon{width:46px; height:46px; border-radius:50%; background:var(--tint); display:flex; align-items:center; justify-content:center; margin-bottom:14px;}
+  .card .icon svg{width:24px; height:24px; stroke:var(--accent); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
   .card h3{font-size:1.35rem; margin-bottom:8px;}
   .card p{color:var(--muted); font-size:1rem;}
   .pricing{margin-top:26px; background:var(--tint); border-radius:14px; padding:20px 24px; font-size:1.02rem;}
@@ -63,6 +84,7 @@
 
   /* Contact */
   .contact{text-align:center; padding:80px 0 90px;}
+  .contact .mascot-small{width:84px; margin-bottom:10px;}
   .contact h2{font-size:2.3rem;}
   .contact p{color:var(--muted); margin-bottom:28px;}
   footer{padding:26px 0 34px; text-align:center; color:var(--muted); font-size:.9rem;}
@@ -78,15 +100,28 @@
 <body>
 
 <header class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Aito · Austin, TX</div>
-    <h1>Every customer question, answered promptly.</h1>
-    <p>Small AI systems for local practices — a website chatbot, review replies, and follow-up that never lets an inquiry go cold. Built for you, checked by a person, live in days.</p>
-    <div class="cta">
-      <a class="btn btn-light" href="mailto:madhavbhat.studio@gmail.com?subject=%2499%20pilot%20—%20Aito">Start with the $99 pilot</a>
-      <a class="btn btn-ghost" href="#services">See what I build</a>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Aito · Austin, TX</div>
+      <h1>Every customer question, answered promptly.</h1>
+      <p>Small AI systems for local practices — a website chatbot, review replies, and follow-up that never lets an inquiry go cold. Built for you, checked by a person, live in days.</p>
+      <div class="cta">
+        <a class="btn btn-light" href="mailto:madhavbhat.studio@gmail.com?subject=%2499%20pilot%20—%20Aito">Start with the $99 pilot</a>
+        <a class="btn btn-ghost" href="#services">See what I build</a>
+      </div>
+      <div class="note">First three clients keep founding prices, with the care rate locked for 12 months.</div>
     </div>
-    <div class="note">First three clients keep founding prices, with the care rate locked for 12 months.</div>
+    <div class="hero-visual">
+      <div class="chatcard" aria-label="Sample conversation">
+        <div class="cc-head"><span class="dot"></span> Aito · answering now</div>
+        <div class="msg them">Hi! Do you have any Botox openings this Saturday?</div>
+        <div class="msg us">We do — 10:30 AM or 1:15 PM are open. Want me to hold one?</div>
+        <div class="msg them">10:30 please 🙏</div>
+        <div class="msg us">Held for you. The front desk will confirm shortly.</div>
+        <div class="cc-foot">Sample conversation — a fictional practice</div>
+      </div>
+      <img class="hero-mascot" src="mascot.png" alt="The Aito owl">
+    </div>
   </div>
 </header>
 
@@ -96,14 +131,17 @@
     <h2>Three builds. That's it.</h2>
     <div class="cards">
       <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
         <h3>Website FAQ Chatbot</h3>
         <p>Answers questions about your treatments, prices, and hours — from your own information. Anything it can't answer goes to a real person.</p>
       </div>
       <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57l-5.9 3.1 1.13-6.57L2.45 9.44l6.6-.96L12 2.5z"/></svg></div>
         <h3>Google Review Replies</h3>
         <p>Every review answered in your voice. A person approves each reply before it posts.</p>
       </div>
       <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
         <h3>Follow-Up for New Inquiries</h3>
         <p>New inquiries get a prompt follow-up, so interest doesn't cool while your team is with clients.</p>
       </div>
@@ -151,6 +189,7 @@
 
 <section class="contact">
   <div class="wrap">
+    <img class="mascot-small" src="mascot.png" alt="The Aito owl">
     <h2>Start with the pilot.</h2>
     <p>$99, credited toward any build. You see it working with your own content first.</p>
     <a class="btn" style="background:var(--accent); color:#fff;" href="mailto:madhavbhat.studio@gmail.com?subject=%2499%20pilot%20—%20Aito">madhavbhat.studio@gmail.com</a>
