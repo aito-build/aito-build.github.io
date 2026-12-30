@@ -42,8 +42,9 @@
   @keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg);} 50%{transform:translateY(-9px) rotate(1.5deg);}}
   @media (max-width:760px){
     .hero-grid{grid-template-columns:1fr;}
-    .hero-visual{justify-self:start; margin-top:10px;}
+    .hero-visual{justify-self:start; margin-top:10px; max-width:min(400px, calc(100% - 10px));}
     .hero-mascot{width:104px; right:-6px; bottom:-30px;}
+    .why li{padding:18px 20px;}
   }
   .hero .eyebrow{color:#B9CDBD;}
   .hero h1{font-size:3rem; max-width:640px;}
@@ -70,10 +71,9 @@
 
   /* Why */
   .why{background:var(--tint); background-image:radial-gradient(rgba(46,87,72,.14) 1.2px, transparent 1.3px); background-size:22px 22px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
-  .why li{background:rgba(255,255,255,.65); border-radius:12px; padding:14px 18px; margin-bottom:10px; border-bottom:none; backdrop-filter:blur(2px);}
   .why ul{list-style:none; margin-top:6px;}
-  .why li{padding:14px 0; border-bottom:1px solid var(--line); font-size:1.08rem;}
-  .why li:last-child{border-bottom:none;}
+  .why li{background:rgba(255,255,255,.72); border-radius:12px; padding:20px 26px; margin-bottom:12px; font-size:1.08rem; line-height:1.55; box-shadow:0 6px 16px rgba(23,62,51,.06);}
+  .why li:last-child{margin-bottom:0;}
   .why li strong{color:var(--accent-deep);}
 
   /* Examples */
