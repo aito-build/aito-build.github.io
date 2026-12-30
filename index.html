@@ -12,14 +12,16 @@
 <style>
   :root{
     --bg:#FAF7F2; --surface:#FFFFFF; --ink:#20312A; --accent:#2E5748;
-    --accent-deep:#173E33; --tint:#E8EFE7; --line:#D9DFD2; --muted:#5F6F66;
+    --accent-deep:#173E33; --tint:#E8EFE7; --line:#D9DFD2; --muted:#5F6F66; --amber:#D9A441; --amber-soft:#F6E9CB; --amber-deep:#A8742A;
   }
   *{margin:0; padding:0; box-sizing:border-box;}
   body{background:var(--bg); color:var(--ink); font-family:'Jost', Georgia, sans-serif; font-size:18px; line-height:1.6;}
   h1,h2,h3{font-family:'Cormorant Garamond', Georgia, serif; font-weight:600; line-height:1.15;}
   .wrap{max-width:880px; margin:0 auto; padding:0 24px;}
   section{padding:72px 0;}
-  .eyebrow{font-size:.8rem; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:14px;}
+  .eyebrow{font-size:.8rem; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:14px; display:flex; align-items:center; gap:10px;}
+  .eyebrow::before{content:""; width:22px; height:3px; background:var(--amber); border-radius:2px;}
+  .hero .eyebrow, .about .eyebrow{color:#B9CDBD;}
   h2{font-size:2.1rem; margin-bottom:18px;}
 
   /* Hero */
@@ -29,14 +31,15 @@
     var(--accent-deep); color:#F3F1EA; padding:88px 0 80px; overflow:hidden;}
   .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center;}
   .hero-visual{position:relative; max-width:400px; justify-self:end; width:100%;}
-  .chatcard{background:#FFFDF8; color:var(--ink); border-radius:20px; padding:20px 20px 16px; box-shadow:0 24px 50px rgba(0,0,0,.35); transform:rotate(1.5deg);}
+  .chatcard{background:#FFFDF8; color:var(--ink); border-radius:20px; padding:20px 20px 16px; box-shadow:0 24px 50px rgba(0,0,0,.35); transform:rotate(1.5deg); border-top:5px solid var(--amber);}
   .chatcard .cc-head{display:flex; align-items:center; gap:8px; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:14px;}
-  .chatcard .cc-head .dot{width:8px; height:8px; border-radius:50%; background:var(--accent);}
+  .chatcard .cc-head .dot{width:8px; height:8px; border-radius:50%; background:var(--amber); box-shadow:0 0 0 4px var(--amber-soft);}
   .msg{max-width:88%; padding:10px 14px; border-radius:16px; font-size:.98rem; line-height:1.45; margin-bottom:10px;}
   .msg.them{background:var(--tint); border-bottom-left-radius:6px;}
   .msg.us{background:var(--accent); color:#fff; margin-left:auto; border-bottom-right-radius:6px;}
   .chatcard .cc-foot{font-size:.8rem; color:var(--muted); text-align:center; margin-top:4px;}
-  .hero-mascot{position:absolute; width:128px; right:-16px; bottom:-38px; filter:drop-shadow(0 14px 22px rgba(0,0,0,.35));}
+  .hero-mascot{position:absolute; width:128px; right:-16px; bottom:-38px; filter:drop-shadow(0 14px 22px rgba(0,0,0,.35)); animation:floaty 5s ease-in-out infinite;}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg);} 50%{transform:translateY(-9px) rotate(1.5deg);}}
   @media (max-width:760px){
     .hero-grid{grid-template-columns:1fr;}
     .hero-visual{justify-self:start; margin-top:10px;}
@@ -47,22 +50,27 @@
   .hero p{margin-top:18px; font-size:1.15rem; color:#DCE5DC; max-width:540px;}
   .hero .cta{margin-top:32px; display:flex; gap:14px; flex-wrap:wrap;}
   .btn{display:inline-block; padding:14px 26px; border-radius:999px; font-weight:600; text-decoration:none; font-size:1rem; min-height:50px;}
-  .btn-light{background:#F3F1EA; color:var(--accent-deep);}
+  .btn-light{background:var(--amber); color:#2A2118; box-shadow:0 10px 24px rgba(217,164,65,.35);}
+  .btn-light:hover{background:#E4B558;}
   .btn-ghost{border:1px solid #B9CDBD; color:#F3F1EA;}
   .hero .note{margin-top:22px; font-size:.95rem; color:#B9CDBD;}
 
   /* Services */
   .cards{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(230px,100%),1fr)); gap:18px; margin-top:8px;}
-  .card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:26px 24px; box-shadow:0 10px 26px rgba(23,62,51,.07);}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:26px 24px; box-shadow:0 10px 26px rgba(23,62,51,.07); transition:transform .25s ease, box-shadow .25s ease;}
+  .card:hover{transform:translateY(-5px); box-shadow:0 18px 34px rgba(23,62,51,.13);}
+  .card:nth-child(2) .icon{background:var(--amber-soft);}
+  .card:nth-child(2) .icon svg{stroke:var(--amber-deep);}
   .card .icon{width:46px; height:46px; border-radius:50%; background:var(--tint); display:flex; align-items:center; justify-content:center; margin-bottom:14px;}
   .card .icon svg{width:24px; height:24px; stroke:var(--accent); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
   .card h3{font-size:1.35rem; margin-bottom:8px;}
   .card p{color:var(--muted); font-size:1rem;}
-  .pricing{margin-top:26px; background:var(--tint); border-radius:14px; padding:20px 24px; font-size:1.02rem;}
+  .pricing{margin-top:26px; background:linear-gradient(100deg, var(--tint), var(--amber-soft)); border-left:5px solid var(--amber); border-radius:14px; padding:20px 24px; font-size:1.02rem;}
   .pricing strong{color:var(--accent-deep);}
 
   /* Why */
-  .why{background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .why{background:var(--tint); background-image:radial-gradient(rgba(46,87,72,.14) 1.2px, transparent 1.3px); background-size:22px 22px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .why li{background:rgba(255,255,255,.65); border-radius:12px; padding:14px 18px; margin-bottom:10px; border-bottom:none; backdrop-filter:blur(2px);}
   .why ul{list-style:none; margin-top:6px;}
   .why li{padding:14px 0; border-bottom:1px solid var(--line); font-size:1.08rem;}
   .why li:last-child{border-bottom:none;}
@@ -87,7 +95,7 @@
   .contact .mascot-small{width:84px; margin-bottom:10px;}
   .contact h2{font-size:2.3rem;}
   .contact p{color:var(--muted); margin-bottom:28px;}
-  footer{padding:26px 0 34px; text-align:center; color:var(--muted); font-size:.9rem;}
+  footer{padding:26px 0 34px; text-align:center; color:var(--muted); font-size:.9rem; border-top:3px solid transparent; border-image:linear-gradient(90deg, var(--accent), var(--amber), var(--accent)) 1;}
   a:focus-visible, .btn:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
   @media (max-width:560px){
     .hero h1{font-size:2.3rem;}
@@ -192,7 +200,7 @@
     <img class="mascot-small" src="mascot.png" alt="The Aito owl">
     <h2>Start with the pilot.</h2>
     <p>$99, credited toward any build. You see it working with your own content first.</p>
-    <a class="btn" style="background:var(--accent); color:#fff;" href="mailto:madhavbhat.studio@gmail.com?subject=%2499%20pilot%20—%20Aito">madhavbhat.studio@gmail.com</a>
+    <a class="btn" style="background:var(--amber); color:#2A2118; box-shadow:0 10px 24px rgba(217,164,65,.35);" href="mailto:madhavbhat.studio@gmail.com?subject=%2499%20pilot%20—%20Aito">madhavbhat.studio@gmail.com</a>
   </div>
 </section>
 
